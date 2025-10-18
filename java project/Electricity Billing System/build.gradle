@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+group = 'com.ebilling'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // MySQL connector - runtime only (shadow will include it)
+    runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+}
+
+application {
+    // fully qualified main class
+    mainClass = 'com.ebilling.app.Main'
+}
+
+// Configure the shadow jar to produce a single runnable jar
+tasks.named('shadowJar') {
+    archiveBaseName.set('electricity-billing-system')
+    archiveClassifier.set('all')
+    archiveVersion.set(version)
+}
+
+// Make 'build' depend on shadowJar so a single 'gradle build' produces the fat jar
+tasks.build {
+    dependsOn tasks.shadowJar
+}
